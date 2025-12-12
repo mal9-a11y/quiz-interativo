@@ -1,0 +1,100 @@
+/* 1. CONFIGURAÇÃO BASE DO BODY PARA TROCA DE FUNDO */
+
+/* Usa o ID para ter alta especificidade */
+#main-body {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background-image 0.4s ease-in-out; 
+    min-height: 100vh;
+    /* Cor de fundo de fallback caso a imagem não carregue */
+    background-color: #333; 
+}
+
+/* 1.1. Fundo da TELA INICIAL (id="name-container") */
+#main-body.initial-background {
+    background-image: url('img/qui4.png'); 
+}
+
+/* 1.2. Fundo da TELA DO JOGO (id="game-container") */
+#main-body.game-background {
+    background-image: url('img/image.png'); 
+}
+
+/* 1.3. Fundo da TELA FINAL (id="result-container") */
+#main-body.result-background {
+    background-image: url('img/med.png'); 
+}
+
+/* ---------------------------------------------------- */
+/* 2. ESTILO DOS CARDS (CAIXAS BRANCAS) - GRADIENTE E SOMBRA */
+
+.card {
+    /* 💡 SOLUÇÃO para o gradiente: Usa a regra background para sobrepor o background-color do Bootstrap */
+    background: linear-gradient(to bottom, #ffffff 90%) !important; 
+    
+    /* 💡 Sombra Forte: Adiciona profundidade e destaque, como solicitado */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); 
+    
+    border: 1px solid rgba(0, 0, 0, 0.3); /* Borda sutil */
+    border-radius: 10px; 
+    overflow: hidden; /* Garante que o conteúdo interno respeite o border-radius */
+}
+
+/* 2.1. Ajuste para o cabeçalho do ranking */
+.card-header {
+    /* Garante que o cabeçalho também tenha um fundo claro, mas sem o gradiente */
+    background-color: #f8f8f8 !important; 
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------------------------------------------- */
+/* 3. ESTILO DOS INPUTS E BOTÕES DE RESPOSTA */
+
+/* 3.1. Campo de Input do Nome */
+#player-name-input {
+    /* Adiciona uma borda preta de 2 pixels */
+    border: 2px solid black !important; 
+    /* Adiciona uma sombra preta para destacar a caixa de texto */
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4); 
+}
+
+/* 3.2. Botões de Opção (Respostas) */
+.option-btn {
+    font-size: 1.1rem;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+
+    /* Aplica a borda e a sombra nos botões de opção também */
+    border: 1px solid black; 
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------------------------------------------- */
+/* 4. REGRAS DE VISIBILIDADE E FONTES (do seu código original) */
+
+#game-container,
+#result-container {
+    display: none; /* Começam ocultos, o JS gerencia a visibilidade */
+    box-shadow: opx 20px 2px rgba(240, 224, 9, 0.8);
+}
+
+/* Centraliza os títulos para melhor aparência */
+h1, h2, h3, h4, h5 {
+    color: #212529; /* Cor escura padrão */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3); /* Sombra leve para destacar em fundos claros */
+}
+
+/* Remove o fundo branco das caixas internas de score para não conflitar com o gradiente do card pai */
+.bg-light {
+    background-color: rgba(248, 249, 250, 0.7) !important; /* Opacidade para o score e nome */
+}
+
+h1.text-center {
+    color: white !important; 
+    text-shadow: 2px 2px 4px rgba(240, 224, 9, 0.8); 
+}
+.name-container{
+    box-shadow: 0px 20px 20px rgba(240, 224, 9, 0.8);
+}
